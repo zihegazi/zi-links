@@ -1097,8 +1097,6 @@ body:has(.modal-overlay.show) #settingsBtn.needs-setup svg{ animation:none; filt
 .zi-toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,20px); z-index:9999; display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; background:#1c1c1c; color:#fff; border:1px solid #333; box-shadow:0 8px 24px rgba(0,0,0,.6); font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
 .zi-toast.show{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
 .zi-toast button{ background:none; border:0; color:#7fd0ff; font-weight:700; font-size:14px; cursor:pointer; padding:4px 6px; }
-.to-top{ position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:900; width:42px; height:42px; border-radius:50%; border:1px solid #333; background:#1c1c1c; color:#fff; font-size:20px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s; }
-.to-top.show{ opacity:.9; pointer-events:auto; }
 .sk-card{ pointer-events:none; break-inside:avoid; margin-bottom:10px; }
 .sk-block, .sk-line{ border-radius:12px; background:linear-gradient(90deg,#161616 25%,#222 50%,#161616 75%); background-size:200% 100%; animation:zi-sk 1.2s linear infinite; }
 .sk-block{ width:100%; }
@@ -1113,7 +1111,6 @@ body:has(.modal-overlay.show) #settingsBtn.needs-setup svg{ animation:none; filt
   .details a{ padding:5px 3px; display:inline-block; }
   .details .edit-link{ font-size:18px; padding:4px 8px; }
   .hashtags .hashtag-chip{ padding:3px 10px; }
-  .to-top{ bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
   .zi-toast{ bottom:calc(80px + env(safe-area-inset-bottom,0px)); }
 }
 @media (prefers-reduced-motion:reduce){ .sk-block,.sk-line{ animation:none; } }
@@ -2285,13 +2282,6 @@ function kbMove(d){
   if(i>=cards.length-3) window.dispatchEvent(new Event("scroll")); // يحمّل الدفعة اللي بعدها
 }
 document.addEventListener("mousedown",()=>document.querySelector(".card.kb-sel")?.classList.remove("kb-sel"));
-(function(){
-  const b=document.createElement("button");
-  b.id="toTop"; b.className="to-top"; b.type="button"; b.textContent="↑"; b.setAttribute("aria-label","Back to top");
-  b.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-  document.body.appendChild(b);
-  window.addEventListener("scroll",()=>b.classList.toggle("show",window.scrollY>800),{passive:true});
-})();
 function buildEmptyState(){
   const d=document.createElement("div"); d.className="empty-state";
   d.innerHTML='<div class="es-ico">🔍</div><div>No cards match your search or filters.</div>';
