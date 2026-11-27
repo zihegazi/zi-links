@@ -1,5 +1,5 @@
 // Zi_LINK service worker — bump VERSION whenever you change index.html so phones pick up the update.
-const VERSION = "zi-link-v27";
+const VERSION = "zi-link-v28";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const CDN_OK = ["https://cdnjs.cloudflare.com/"];
 

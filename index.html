@@ -1079,6 +1079,16 @@ body:has(.modal-overlay.show) #settingsBtn.needs-setup svg{ animation:none; filt
 .rate-ring b{ position:relative; font-size:13px; font-weight:700; color:#ffe08a; line-height:1; }
 .rate-ring:hover b{ color:#fff; }
 
+
+/* ===== Fit-to-screen guard: nothing may push the page wider than the viewport ===== */
+html, body{ max-width:100%; overflow-x:clip; }
+main, .grid, .card, .content{ min-width:0; max-width:100%; }
+.card .title, .card .notes, .card .details, .card .hashtag-rows{ overflow-wrap:anywhere; word-break:break-word; min-width:0; max-width:100%; }
+.hashtags{ max-width:100%; }
+.hashtags .hashtag-chip{ max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.modal-box, .modal-box *{ min-width:0; }
+img, video, iframe, canvas{ max-width:100%; }
+
 /* ===== UI polish ===== */
 .content.no-media{ border-top:3px solid var(--tc,#444); }
 .card-ico{ flex-shrink:0; font-size:12px; opacity:.85; line-height:1.5; }
