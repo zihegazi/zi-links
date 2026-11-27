@@ -30,7 +30,7 @@
     }
   ],
   "share_target": {
-    "action": "./add.html",
+    "action": "./",
     "method": "GET",
     "params": {
       "title": "title",

@@ -151,7 +151,7 @@ main {
   font-size: 14px;
   color: var(--accent);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -301,28 +301,6 @@ main {
   visibility: hidden;
 }
 
-.thumb-suggest {
-  width: 100%;
-  min-height: 110px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #111;
-  border-radius: 12px;
-}
-
-.thumb-suggest-btn {
-  padding: 6px 14px;
-  border-radius: 12px;
-  border: 1px solid #333;
-  background: var(--btn);
-  color: var(--text);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.thumb-suggest-btn:hover { background: var(--btn-hover); }
-
 .flag-broken-img {
   color: #ffb066;
   background: rgba(255,176,102,0.1);
@@ -334,6 +312,11 @@ main {
   color: #ffd9b3;
 }
 
+.flag-bad-url {
+  color: #ffe14d;
+  background: rgba(255,225,77,0.1);
+  border: 1px solid rgba(255,225,77,0.5);
+}
 .flag-no-image {
   color: #9dc4ff;
   background: rgba(130,170,255,0.1);
@@ -931,17 +914,20 @@ main {
   --c-site:#4db8ff; --c-star:#ff5ccf; --c-type:#5dff7a; --c-rate:#ffb02e; --c-tag:#b78cff;
 }
 .hashtags .hashtag-chip{ filter:none; border-width:1.5px; }
-.hashtag-chip{ color:#fff; background:rgba(183,140,255,.30); border-color:rgba(183,140,255,.8); }
-.hashtag-chip:hover{ background:rgba(183,140,255,.50); color:#fff; }
-.hashtag-chip.chip-site{ color:#fff; background:rgba(77,184,255,.30); border-color:rgba(77,184,255,.85); }
-.hashtag-chip.chip-site:hover{ background:rgba(77,184,255,.50); color:#fff; }
-.hashtag-chip.chip-star{ color:#fff; background:rgba(255,92,207,.30); border-color:rgba(255,92,207,.85); }
-.hashtag-chip.chip-star:hover{ background:rgba(255,92,207,.50); color:#fff; }
-.hashtag-chip.chip-type{ color:#fff; background:rgba(93,255,122,.30); border-color:rgba(93,255,122,.8); }
-.hashtag-chip.chip-type:hover{ background:rgba(93,255,122,.50); color:#fff; }
-.hashtag-chip.chip-rate{ color:#fff; background:rgba(255,176,46,.30); border-color:rgba(255,176,46,.85); }
-.hashtag-chip.chip-rate:hover{ background:rgba(255,176,46,.50); color:#fff; }
+.hashtag-chip{ color:#fff; background:rgba(183,140,255,.14); border-color:rgba(183,140,255,.5); }
+.hashtag-chip:hover{ background:rgba(183,140,255,.28); color:#fff; }
+.hashtag-chip.chip-site{ color:#fff; background:rgba(77,184,255,.14); border-color:rgba(77,184,255,.5); }
+.hashtag-chip.chip-site:hover{ background:rgba(77,184,255,.28); color:#fff; }
+.hashtag-chip.chip-star{ color:#fff; background:rgba(255,92,207,.14); border-color:rgba(255,92,207,.5); }
+.hashtag-chip.chip-star:hover{ background:rgba(255,92,207,.28); color:#fff; }
+.hashtag-chip.chip-type{ color:#fff; background:rgba(93,255,122,.14); border-color:rgba(93,255,122,.5); }
+.hashtag-chip.chip-type:hover{ background:rgba(93,255,122,.28); color:#fff; }
+.hashtag-chip.chip-rate{ color:#fff; background:rgba(255,176,46,.14); border-color:rgba(255,176,46,.5); }
+.hashtag-chip.chip-rate:hover{ background:rgba(255,176,46,.28); color:#fff; }
 
+.hashtags.tags-main{ align-items:center; }
+.hashtags.tags-main .hashtag-chip{ display:inline-flex; align-items:center; line-height:1.4; }
+.rate-ring{ width:26px; height:26px; }
 /* الصف التاني (التاجات): من غير بابلز، كلمات بيضا بينها فاصل | ومسافات قليلة */
 .hashtags.tags-rest{ gap:2px 0; }
 .hashtags.tags-rest .hashtag-chip{ background:none; border:none; border-radius:0; padding:0; color:#fff; }
@@ -1083,6 +1069,54 @@ body:has(.modal-overlay.show) #settingsBtn.needs-setup svg{ animation:none; filt
     background:#111; border-top:1px solid #222;
   }
 }
+
+
+/* Rate ring: golden circle in 7 arcs */
+.rate-ring{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; cursor:pointer; vertical-align:middle; }
+.rate-ring-svg{ position:absolute; inset:0; width:100%; height:100%; }
+.rate-ring-svg .seg{ fill:none; stroke:rgba(255,200,60,.22); stroke-width:3.2; stroke-linecap:round; }
+.rate-ring-svg .seg.on{ stroke:#ffc83c; filter:drop-shadow(0 0 2px rgba(255,200,60,.6)); }
+.rate-ring b{ position:relative; font-size:13px; font-weight:700; color:#ffe08a; line-height:1; }
+.rate-ring:hover b{ color:#fff; }
+
+/* ===== UI polish ===== */
+.content.no-media{ border-top:3px solid var(--tc,#444); }
+.card-ico{ flex-shrink:0; font-size:12px; opacity:.85; line-height:1.5; }
+.flag-dots{ display:inline-flex; gap:5px; vertical-align:middle; margin-inline-start:6px; }
+.flag-dot{ width:9px; height:9px; padding:0; border:0; border-radius:50%; background:currentColor; cursor:pointer; display:inline-block; }
+.hashtag-chip.chip-extra{ display:none; }
+.hashtag-rows.expanded .chip-extra{ display:inline-block; }
+.hashtag-chip.chip-more{ cursor:pointer; opacity:.8; }
+.card.kb-sel .content{ border-color:#7fd0ff; }
+@media (hover:hover){
+  .card .content{ transition:transform .15s ease, box-shadow .15s ease; }
+  .card:hover .content{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.55); }
+  .details .edit-link{ opacity:0; transition:opacity .15s; }
+  .card:hover .details .edit-link, .card.kb-sel .details .edit-link{ opacity:1; }
+}
+.zi-toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,20px); z-index:9999; display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; background:#1c1c1c; color:#fff; border:1px solid #333; box-shadow:0 8px 24px rgba(0,0,0,.6); font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; }
+.zi-toast.show{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+.zi-toast button{ background:none; border:0; color:#7fd0ff; font-weight:700; font-size:14px; cursor:pointer; padding:4px 6px; }
+.to-top{ position:fixed; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:900; width:42px; height:42px; border-radius:50%; border:1px solid #333; background:#1c1c1c; color:#fff; font-size:20px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s; }
+.to-top.show{ opacity:.9; pointer-events:auto; }
+.sk-card{ pointer-events:none; break-inside:avoid; margin-bottom:10px; }
+.sk-block, .sk-line{ border-radius:12px; background:linear-gradient(90deg,#161616 25%,#222 50%,#161616 75%); background-size:200% 100%; animation:zi-sk 1.2s linear infinite; }
+.sk-block{ width:100%; }
+.sk-line{ height:12px; margin-top:8px; width:90%; }
+.sk-line.short{ width:55%; }
+@keyframes zi-sk{ to{ background-position:-200% 0; } }
+.empty-state{ grid-column:1/-1; column-span:all; text-align:center; padding:48px 16px; color:var(--muted); }
+.empty-state .es-ico{ font-size:34px; margin-bottom:8px; }
+.empty-state button{ margin-top:14px; padding:8px 18px; border-radius:12px; border:1px solid #333; background:var(--btn); color:var(--text); cursor:pointer; }
+.empty-state button:hover{ background:var(--btn-hover); }
+@media (max-width:700px){
+  .details a{ padding:5px 3px; display:inline-block; }
+  .details .edit-link{ font-size:18px; padding:4px 8px; }
+  .hashtags .hashtag-chip{ padding:3px 10px; }
+  .to-top{ bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+  .zi-toast{ bottom:calc(80px + env(safe-area-inset-bottom,0px)); }
+}
+@media (prefers-reduced-motion:reduce){ .sk-block,.sk-line{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1224,6 +1258,7 @@ body:has(.modal-overlay.show) #settingsBtn.needs-setup svg{ animation:none; filt
           <label><span class="filter-opt-name"><input type="checkbox" value="deadvid"> 🎥 Dead Video</span><span class="filter-opt-count flag-count" data-flag="deadvid"></span></label>
           <label><span class="filter-opt-name"><input type="checkbox" value="brokenimg"> 🖼️ Broken Image</span><span class="filter-opt-count flag-count" data-flag="brokenimg"></span></label>
           <label><span class="filter-opt-name"><input type="checkbox" value="noimage"> 🖼️ No Image</span><span class="filter-opt-count flag-count" data-flag="noimage"></span></label>
+          <label><span class="filter-opt-name"><input type="checkbox" value="badurl"> 🚫 Weird Link</span><span class="filter-opt-count flag-count" data-flag="badurl"></span></label>
         </div>
       </div>
       </div>
@@ -1400,7 +1435,12 @@ function saveView(){
   }catch{}
 }
 
-function setStatus(msg, show=true){ statusEl.textContent=msg; statusEl.className="status"+(show?" show":""); }
+function setStatus(msg, show=true){
+  statusEl.textContent=msg; statusEl.className="status"+(show?" show":"");
+  if(show && /^Loading/.test(msg)){
+    if(!gridEl.children.length) gridEl.innerHTML=Array.from({length:8},(_,i)=>`<div class="card sk-card"><div class="sk-block" style="height:${110+(i%3)*40}px"></div><div class="sk-line"></div><div class="sk-line short"></div></div>`).join("");
+  } else if(show){ gridEl.querySelectorAll(".sk-card").forEach(n=>n.remove()); }
+}
 
 // on phones the grid is limited to 1 or 2 columns (more makes the cards too narrow)
 const mobileMQ = window.matchMedia("(max-width:700px)");
@@ -1873,47 +1913,11 @@ function populateFilters(){
     return k && videoStatusCache[k]?.status === "dead";
   }).length;
   const noImageCount = items.filter(it=>!it.image && !it.vid).length;
-  const flagCounts = { duplicate: duplicateLinkMap.size, similar: similarTitleMap.size, dead: deadCount, deadvid: deadVidCount, brokenimg: brokenImgCount, noimage: noImageCount };
+  const flagCounts = { duplicate: duplicateLinkMap.size, similar: similarTitleMap.size, dead: deadCount, deadvid: deadVidCount, brokenimg: brokenImgCount, noimage: noImageCount, badurl: items.filter(hasBadUrl).length };
   document.querySelectorAll("#flagsCheckboxes .flag-count").forEach(span=>{
     span.textContent = `(${flagCounts[span.dataset.flag] || 0})`;
   });
   viewRestore = null; // الاستعادة خلصت، من هنا الفلاتر بتتحفظ عادي
-}
-
-// بيبني بديل بصري لكارت مالوش صورة أصلاً (ولا فيديو)، مع زرار بيفتح بوباب
-// التعديل عشان تدور على صورة وتحطها
-function buildMissingImagePlaceholder(it){
-  const wrap=document.createElement("div");
-  wrap.className="thumb thumb-suggest";
-  const fixBtn=document.createElement("button");
-  fixBtn.type="button";
-  fixBtn.className="thumb-suggest-btn";
-  fixBtn.textContent="Suggest image";
-  fixBtn.addEventListener("click",(e)=>{
-    e.preventDefault();
-    e.stopPropagation();
-    openEditModal(it);
-  });
-  wrap.append(fixBtn);
-  return wrap;
-}
-
-// بيبني بديل بصري للصورة البايظة، مع زرار "اقترح صورة بديلة" بيفتح بوباب التعديل
-// على طول عشان تدور على صورة تانية وتحفظها في الشيت
-function buildBrokenImagePlaceholder(it){
-  const wrap=document.createElement("div");
-  wrap.className="thumb thumb-suggest";
-  const fixBtn=document.createElement("button");
-  fixBtn.type="button";
-  fixBtn.className="thumb-suggest-btn";
-  fixBtn.textContent="Suggest replacement";
-  fixBtn.addEventListener("click",(e)=>{
-    e.preventDefault();
-    e.stopPropagation();
-    openEditModal(it);
-  });
-  wrap.append(fixBtn);
-  return wrap;
 }
 
 // بتبني كارت واحد بس (DOM element) من غير ما تلمس الشبكة كلها —
@@ -1923,6 +1927,7 @@ function buildListRow(it){
   const row=document.createElement("div");
   row.className="card lrow";
   row.dataset.row = it.row!=null ? String(it.row) : "";
+  row.__it = it;
   const ico=document.createElement("span");
   ico.className="l-ico";
   ico.textContent = it.vid ? "🎥" : "🔗";
@@ -1944,12 +1949,13 @@ function buildCard(it){
     if(it.link) Object.assign(card,{href:it.link,target:"_blank",rel:"noopener noreferrer"});
     card.className="card";
     card.dataset.row = it.row!=null ? String(it.row) : "";
+    card.__it = it;
 
     let media;
     const imgKey = it.image ? normalizeLink(it.image) : "";
     const imgStatus = imgKey ? imageStatusCache[imgKey] : null;
     if(it.image && imgStatus?.status === "dead"){
-      media = buildBrokenImagePlaceholder(it);
+      media = null; // صورة بايظة: نكتفي بالجزء التحتاني (البيانات) من غير مكان للصورة
     } else if(it.image){
       media=document.createElement("img");
       Object.assign(media,{className:"thumb",src:it.image,alt:"",loading:"lazy"});
@@ -1959,8 +1965,7 @@ function buildCard(it){
           imageStatusCache[key] = { status:"dead", ts: Date.now() };
           try{ localStorage.setItem("ziImageStatusCache", JSON.stringify(imageStatusCache)); }catch{}
         }
-        const placeholder = buildBrokenImagePlaceholder(it);
-        media.replaceWith(placeholder);
+        media.remove(); // الصورة بايظة: نشيلها ونكتفي بالبيانات
       };
     } else if(it.vid){
       media=document.createElement("iframe");
@@ -1972,7 +1977,7 @@ function buildCard(it){
         allowfullscreen:true
       });
     } else {
-      media = buildMissingImagePlaceholder(it);
+      media = null; // مفيش صورة: نكتفي بالجزء التحتاني (البيانات)
     }
 
     const content=document.createElement("div");
@@ -1980,7 +1985,7 @@ function buildCard(it){
 
     const rawTitle = it.title || "Untitled";
     const title=document.createElement("a");
-    Object.assign(title,{className:"title",href:it.link||"#",target:"_blank",textContent:rawTitle});
+    Object.assign(title,{className:"title",href:it.link||"#",target:"_blank",textContent:rawTitle, title:rawTitle});
 
     // أيقونة فيديو صغيرة قبل العنوان لو فيه لينك فيديو (عمود vid)، بتفتح الفيديو نفسه بس، مش اللينك الأساسي
     let titleRow=null;
@@ -2019,6 +2024,28 @@ function buildCard(it){
     // قيم عمود Rate (مفصولة بفاصلة) → فلتر Rate
     const itemRates = uniqueCI(splitValues(it.rate));
 
+    // Rate: golden ring split into 7 arcs; as many arcs light up as the rate number
+    const makeRateRing = (r, onClick) => {
+      const n = Math.max(0, Math.min(7, parseInt(r, 10) || 0));
+      const NS = "http://www.w3.org/2000/svg", C = 16, R = 13, SEG = 360/7, GAP = 9;
+      const pt = a => { const t = (a-90)*Math.PI/180; return [C+R*Math.cos(t), C+R*Math.sin(t)]; };
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", "0 0 32 32"); svg.setAttribute("class", "rate-ring-svg");
+      for(let i=0;i<7;i++){
+        const a0 = i*SEG + GAP/2, a1 = (i+1)*SEG - GAP/2, p0 = pt(a0), p1 = pt(a1);
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${R} ${R} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`);
+        path.setAttribute("class", i < n ? "seg on" : "seg");
+        svg.appendChild(path);
+      }
+      const chip = document.createElement("span");
+      chip.className = "rate-ring";
+      chip.title = "Rate " + r + " / 7";
+      const num = document.createElement("b"); num.textContent = r;
+      chip.append(svg, num);
+      chip.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); onClick(); });
+      return chip;
+    };
     const makeChip = (text, extraClass, onClick) => {
       const chip=document.createElement("span");
       chip.className="hashtag-chip"+(extraClass?" "+extraClass:"");
@@ -2090,7 +2117,16 @@ function buildCard(it){
       flagDefs.push({
         label:"🖼️ Broken Image",
         cls:"flag-broken-img",
-        tip:"Broken image — last checked: " + new Date(imgStatus.ts).toLocaleString() + ". Click to open Suggest replacement.",
+        tip:"Broken image — last checked: " + new Date(imgStatus.ts).toLocaleString() + ". Click to edit the card.",
+        onClick: ()=>openEditModal(it)
+      });
+    }
+    const badF = badUrlFields(it);
+    if(badF.length){
+      flagDefs.push({
+        label:"🚫 Weird Link",
+        cls:"flag-bad-url",
+        tip:"Invalid URL in: " + badF.join(", ") + " (spaces, illegal characters, or not http/https). Click to edit the card.",
         onClick: ()=>openEditModal(it)
       });
     }
@@ -2098,7 +2134,7 @@ function buildCard(it){
       flagDefs.push({
         label:"🖼️ No Image",
         cls:"flag-no-image",
-        tip:"This card has no image yet. Click to open Suggest image.",
+        tip:"This card has no image yet. Click to edit the card.",
         onClick: ()=>openEditModal(it)
       });
     }
@@ -2136,7 +2172,7 @@ function buildCard(it){
       });
 
       itemRates.forEach(r=>{
-        row1.appendChild(makeChip(r, "chip-rate", ()=>checkFilterBox("rateCheckboxes", r)));
+        row1.appendChild(makeRateRing(r, ()=>checkFilterBox("rateCheckboxes", r)));
       });
 
       if(row1.childNodes.length) tagsEl.appendChild(row1);
@@ -2167,7 +2203,25 @@ Object.assign(yandexLink,{
     editLink.addEventListener("click",(e)=>{ e.preventDefault(); e.stopPropagation(); openEditModal(it); });
 
     details.append(  searchLink," | ",  lensLink," | ",  yandexLink," | ",  rowLink," ", editLink);
+    if(flagDefs.length){
+      const fd=document.createElement("span"); fd.className="flag-dots";
+      flagDefs.forEach(f=>{
+        const d=document.createElement("span");
+        d.className="flag-dot "+f.cls;
+        d.title=f.label.replace(/^\S+\s/,"")+" — "+f.tip;
+        d.addEventListener("click",ev=>{ ev.preventDefault(); ev.stopPropagation(); f.onClick(); });
+        fd.append(d);
+      });
+      details.append(fd);
+    }
 
+    if(!titleRow && !media){
+      titleRow=document.createElement("div");
+      titleRow.className="title-row";
+      const ic=document.createElement("span");
+      ic.className="card-ico"; ic.textContent="🔗";
+      titleRow.append(ic,title);
+    }
     content.append(titleRow || title);
     if(notesEl || tagsEl){
       const titleDivider=document.createElement("div");
@@ -2179,8 +2233,74 @@ Object.assign(yandexLink,{
     content.append(details);
 
     if(media) card.append(media);
+    else{ content.classList.add("no-media"); content.style.setProperty("--tc", typeColor(itemTypes[0]||"")); }
     card.append(content);
     return card;
+}
+
+
+// ====== UI helpers: type color, toast, keyboard nav, back-to-top, empty state ======
+function typeColor(t){
+  if(!t) return "#444";
+  let h=0; for(const ch of String(t).toLowerCase()) h=(h*31+ch.charCodeAt(0))%360;
+  return `hsl(${h},60%,55%)`;
+}
+function showToast(msg, actionLabel, action){
+  let t=document.getElementById("ziToast");
+  if(!t){ t=document.createElement("div"); t.id="ziToast"; t.className="zi-toast"; document.body.appendChild(t); }
+  t.innerHTML="";
+  const sp=document.createElement("span"); sp.textContent=msg; t.append(sp);
+  if(action){
+    const b=document.createElement("button"); b.type="button"; b.textContent=actionLabel;
+    b.onclick=()=>{ t.classList.remove("show"); action(); };
+    t.append(b);
+  }
+  t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),6000);
+}
+function showSaveToast(isAdd, prev, item){
+  if(isAdd || !prev || !item){ showToast("Added ✓"); return; }
+  showToast("Saved ✓","Undo",async()=>{
+    try{
+      const r=await fetch(CONFIG.EDIT_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({action:"edit",row:item.row,gid:CONFIG.SHEET_GID,sid:CONFIG.SHEET_ID,...prev})});
+      const d=await r.json().catch(()=>({ok:true}));
+      if(d && d.ok===false) throw new Error(d.error||"failed");
+      Object.assign(item,prev);
+      computeDuplicates(); populateFilters();
+      const old=gridEl.querySelector(`[data-row="${CSS.escape(String(item.row))}"]`);
+      if(old) old.replaceWith(buildCard(item));
+      showToast("Reverted ↩");
+    }catch(e){ showToast("Undo failed: "+(e.message||e)); }
+  });
+}
+function kbMove(d){
+  const cards=[...gridEl.querySelectorAll(".card:not(.sk-card)")];
+  if(!cards.length) return;
+  let i=cards.findIndex(c=>c.classList.contains("kb-sel"));
+  cards[i]?.classList.remove("kb-sel");
+  i=Math.max(0,Math.min(cards.length-1, i<0 ? (d>0?0:cards.length-1) : i+d));
+  cards[i].classList.add("kb-sel");
+  cards[i].scrollIntoView({block:"center",behavior:"smooth"});
+  if(i>=cards.length-3) window.dispatchEvent(new Event("scroll")); // يحمّل الدفعة اللي بعدها
+}
+document.addEventListener("mousedown",()=>document.querySelector(".card.kb-sel")?.classList.remove("kb-sel"));
+(function(){
+  const b=document.createElement("button");
+  b.id="toTop"; b.className="to-top"; b.type="button"; b.textContent="↑"; b.setAttribute("aria-label","Back to top");
+  b.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+  document.body.appendChild(b);
+  window.addEventListener("scroll",()=>b.classList.toggle("show",window.scrollY>800),{passive:true});
+})();
+function buildEmptyState(){
+  const d=document.createElement("div"); d.className="empty-state";
+  d.innerHTML='<div class="es-ico">🔍</div><div>No cards match your search or filters.</div>';
+  const b=document.createElement("button"); b.type="button"; b.textContent="Clear filters";
+  b.onclick=()=>{
+    document.querySelectorAll("#filterOverlay input[type=checkbox]").forEach(c=>c.checked=false);
+    searchEl.value=""; syncSearchBtn(); applyFilters();
+  };
+  d.append(b); return d;
 }
 
 let renderedCount = 0; // عدد الكروت الظاهرة حاليًا في الشبكة
@@ -2191,6 +2311,7 @@ function render(list){
     fragment.appendChild(buildCard(it));
   });
   gridEl.appendChild(fragment);
+  if(!list.length && (items.length || searchEl.value.trim())) gridEl.appendChild(buildEmptyState());
   renderedCount = list.length;
   setStatus("",false);
 }
@@ -2228,6 +2349,23 @@ let statsNoRateOnly = false;
 let statsNoTypeOnly = false;
 let statsMultiSpecs = null;   // لو متفعّل: مصفوفة من الخلايا المختارة (بيتطبق عليها OR)
 
+// Weird link: link / image / vid that has spaces, illegal characters, or isn't a proper http(s) URL
+function badUrlValue(v, allowData){
+  v = String(v == null ? "" : v);
+  if(!v.trim()) return false;
+  if(allowData && /^data:image\//i.test(v)) return false;
+  if(v !== v.trim()) return true;
+  return !/^https?:\/\/[^\s<>"'`\\^{}|\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]+$/i.test(v);
+}
+function badUrlFields(item){
+  const f = [];
+  if(badUrlValue(item.link)) f.push("link");
+  if(badUrlValue(item.image, true)) f.push("image");
+  if(badUrlValue(item.vid)) f.push("video");
+  return f;
+}
+function hasBadUrl(item){ return badUrlFields(item).length > 0; }
+
 function itemHasFlag(item, flag){
   if(flag==="duplicate") return duplicateLinkMap.has(item);
   if(flag==="similar")   return similarTitleMap.has(item);
@@ -2235,6 +2373,7 @@ function itemHasFlag(item, flag){
   if(flag==="deadvid"){ const k=normalizeLink(item.vid);  return !!(k && videoStatusCache[k]?.status==="dead"); }
   if(flag==="brokenimg"){ const k=normalizeLink(item.image); return !!(k && imageStatusCache[k]?.status==="dead"); }
   if(flag==="noimage") return !item.image && !item.vid;
+  if(flag==="badurl") return hasBadUrl(item);
   return false;
 }
 function itemMatchesStatsSpec(item, {rate, type, flag} = {}){
@@ -2317,6 +2456,7 @@ function applyFilters(fromStats){
       if(flag==="noimage"){
         return !item.image && !item.vid;
       }
+      if(flag==="badurl") return hasBadUrl(item);
       return false;
     }));
   }
@@ -2606,7 +2746,7 @@ function clearModalFields(){
 
 document.getElementById("addCardBtn").onclick = openAddModal;
 document.getElementById("editClearBtn").onclick = clearModalFields;
-document.getElementById("editCancelBtn").onclick = closeEditModal;
+document.getElementById("editCancelBtn").onclick = () => { closeEditModal(); if(window.__fromShare){ try{ window.close(); }catch{} } };
 document.getElementById("editOverlay").addEventListener("click", e=>{
   if(e.target.id === "editOverlay") closeEditModal();
 });
@@ -2628,6 +2768,8 @@ document.getElementById("editSaveBtn").onclick = async () => {
     note:   document.getElementById("editNote").value,
   };
 
+  const editedItem = isAddMode ? null : currentEditItem;
+  const prevData = editedItem ? {title:editedItem.title,link:editedItem.link,image:editedItem.image,vid:editedItem.vid,type:editedItem.type,rate:editedItem.rate,note:editedItem.note} : null;
   const msgEl = document.getElementById("editMsg");
 
   if(!CONFIG.EDIT_ENDPOINT){
@@ -2693,6 +2835,7 @@ document.getElementById("editSaveBtn").onclick = async () => {
     // ونحدّث الواجهة ونقفل المودال بدل ما نستنى.
     applyLocally(null);
     msgEl.textContent = isAddMode ? "Added successfully ✅" : "Saved successfully ✅";
+    showSaveToast(isAddMode, prevData, editedItem);
     document.getElementById("editSaveBtn").disabled = false;
     setTimeout(afterSaveClose, 300);
     savePromise
@@ -2708,6 +2851,7 @@ document.getElementById("editSaveBtn").onclick = async () => {
   }
   applyLocally(result);
   msgEl.textContent = isAddMode ? "Added successfully ✅" : "Saved successfully ✅";
+    showSaveToast(isAddMode, prevData, editedItem);
   setTimeout(afterSaveClose, 400);
 };
 
@@ -2781,7 +2925,7 @@ function computeStatsTable(){
   const typeCols = [...types, NO_TYPE];
 
   const rows = {};
-  rateBuckets.forEach(r=>{ rows[r] = { types:{}, dead:0, deadvid:0, brokenimg:0, noimage:0, similar:0, duplicate:0, total:0 }; });
+  rateBuckets.forEach(r=>{ rows[r] = { types:{}, dead:0, deadvid:0, brokenimg:0, noimage:0, badurl:0, similar:0, duplicate:0, total:0 }; });
   typeCols.forEach(t=>{ rateBuckets.forEach(r=>{ rows[r].types[t] = 0; }); });
 
   items.forEach(it=>{
@@ -2798,6 +2942,7 @@ function computeStatsTable(){
     const imgKey      = normalizeLink(it.image);
     const isBrokenImg = !!(imgKey && imageStatusCache[imgKey]?.status === "dead");
     const isNoImage   = !it.image && !it.vid;
+    const isBadUrl    = hasBadUrl(it);
     const isSimilar   = similarTitleMap.has(it);
     const isDuplicate = duplicateLinkMap.has(it);
 
@@ -2810,6 +2955,7 @@ function computeStatsTable(){
       if(isDeadVid)   rows[r].deadvid++;
       if(isBrokenImg) rows[r].brokenimg++;
       if(isNoImage)   rows[r].noimage++;
+      if(isBadUrl)    rows[r].badurl++;
       if(isSimilar)   rows[r].similar++;
       if(isDuplicate) rows[r].duplicate++;
       rows[r].total++;
@@ -2892,13 +3038,14 @@ function renderStatsTable(){
   headRow.appendChild(makeCell("th", "Dead Video",  { onClick: statsGo({ flag:"deadvid" }) }));
   headRow.appendChild(makeCell("th", "Broken Img",  { onClick: statsGo({ flag:"brokenimg" }) }));
   headRow.appendChild(makeCell("th", "No Image",    { onClick: statsGo({ flag:"noimage" }) }));
+  headRow.appendChild(makeCell("th", "Weird Link",  { onClick: statsGo({ flag:"badurl" }) }));
   headRow.appendChild(makeCell("th", "Similar",     { onClick: statsGo({ flag:"similar" }) }));
   headRow.appendChild(makeCell("th", "Duplicate",   { onClick: statsGo({ flag:"duplicate" }) }));
   thead.appendChild(headRow);
   table.appendChild(thead);
 
   const tbody = document.createElement("tbody");
-  const colTotals = { types:{}, dead:0, deadvid:0, brokenimg:0, noimage:0, similar:0, duplicate:0, total:0 };
+  const colTotals = { types:{}, dead:0, deadvid:0, brokenimg:0, noimage:0, badurl:0, similar:0, duplicate:0, total:0 };
   typeCols.forEach(t=>{ colTotals.types[t] = 0; });
 
   rateBuckets.forEach(r=>{
@@ -2921,6 +3068,7 @@ function renderStatsTable(){
     colTotals.deadvid += row.deadvid;
     colTotals.brokenimg += row.brokenimg;
     colTotals.noimage += row.noimage;
+    colTotals.badurl += row.badurl;
     colTotals.similar += row.similar;
     colTotals.duplicate += row.duplicate;
     colTotals.total += row.total;
@@ -2933,6 +3081,7 @@ function renderStatsTable(){
     tr.appendChild(makeCell("td", row.deadvid,   { zero: row.deadvid===0,   onClick: statsGo({ rate: r, flag:"deadvid" }) }));
     tr.appendChild(makeCell("td", row.brokenimg, { zero: row.brokenimg===0, onClick: statsGo({ rate: r, flag:"brokenimg" }) }));
     tr.appendChild(makeCell("td", row.noimage,   { zero: row.noimage===0,   onClick: statsGo({ rate: r, flag:"noimage" }) }));
+    tr.appendChild(makeCell("td", row.badurl,    { zero: row.badurl===0,    onClick: statsGo({ rate: r, flag:"badurl" }) }));
     tr.appendChild(makeCell("td", row.similar,   { zero: row.similar===0,   onClick: statsGo({ rate: r, flag:"similar" }) }));
     tr.appendChild(makeCell("td", row.duplicate, { zero: row.duplicate===0, onClick: statsGo({ rate: r, flag:"duplicate" }) }));
     tbody.appendChild(tr);
@@ -2958,6 +3107,7 @@ function renderStatsTable(){
   totalTr.appendChild(makeCell("td", colTotals.deadvid,   { onClick: statsGo({ flag:"deadvid" }) }));
   totalTr.appendChild(makeCell("td", colTotals.brokenimg, { onClick: statsGo({ flag:"brokenimg" }) }));
   totalTr.appendChild(makeCell("td", colTotals.noimage,   { onClick: statsGo({ flag:"noimage" }) }));
+  totalTr.appendChild(makeCell("td", colTotals.badurl,    { onClick: statsGo({ flag:"badurl" }) }));
   totalTr.appendChild(makeCell("td", colTotals.similar,   { onClick: statsGo({ flag:"similar" }) }));
   totalTr.appendChild(makeCell("td", colTotals.duplicate, { onClick: statsGo({ flag:"duplicate" }) }));
   tbody.appendChild(totalTr);
@@ -3390,7 +3540,7 @@ document.getElementById("setTestBtn").onclick = async () => {
   const text = q.get("text") || "";
   if(!link){ const m = text.match(/https?:\/\/\S+/); if(m) link = m[0]; }
   if(!title && text) title = text.replace(/https?:\/\/\S+/g, "").trim();
-  if(q.has("add")) window.__fromBm = true;
+  if(q.has("add")) window.__fromBm = true; else window.__fromShare = true;
   history.replaceState(null, "", location.pathname);
 
   let image = "", vid = "";
@@ -3406,18 +3556,7 @@ document.getElementById("setTestBtn").onclick = async () => {
     document.getElementById("editImage").value = image;
     document.getElementById("editVid").value = vid;
     renderImageAltSearchLinks(title);
-    if(!window.__fromBm && link && CONFIG.AUTO_FILL !== false){
-      const plat = detectOembedPlatform(link), ep = plat ? oembedEndpoint(plat, link) : null;
-      if(ep){
-        if(!document.getElementById("editVid").value) document.getElementById("editVid").value = link;
-        fetch(ep).then(r => r.ok ? r.json() : null).then(j => {
-          if(!j) return;
-          const t = document.getElementById("editTitle"), im = document.getElementById("editImage");
-          if(j.title && (!t.value.trim() || t.value.trim() === link)){ t.value = j.title; renderImageAltSearchLinks(j.title); }
-          if(j.thumbnail_url && !im.value) im.value = j.thumbnail_url;
-        }).catch(() => {});
-      }
-    }
+    if(!window.__fromBm && link && CONFIG.AUTO_FILL !== false) scanShared(link);
     if(window.__fromBm && window.opener){ try{ window.opener.postMessage({type:"zi-ready"}, "*"); }catch{} }
   }, 300);
 })();
@@ -3437,7 +3576,7 @@ function hidePagePicker(){
 }
 function afterSaveClose(){
   closeEditModal();
-  if(window.__fromBm){ setTimeout(() => { try{ window.close(); }catch{} }, 200); }
+  if(window.__fromBm || window.__fromShare){ setTimeout(() => { try{ window.close(); }catch{} }, 200); }
 }
 pp.tabs.forEach(b => b.onclick = () => {
   pp.tabs.forEach(x => x.classList.toggle("on", x === b));
@@ -3515,6 +3654,126 @@ function showPagePicker(d){
   pp.tabs[0].click();
   pp.box.style.display = "block";
   pp.box.closest(".modal-box").classList.add("wide");
+}
+
+
+// ====== Share target scanner: reads the shared page (Apps Script -> Jina -> proxies) and feeds the picker ======
+async function tryFetchTxt(url, opts, ms){
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), ms);
+  try{ const r = await fetch(url, Object.assign({ signal: ctrl.signal }, opts)); return r.ok ? await r.text() : ""; }
+  catch{ return ""; } finally{ clearTimeout(tm); }
+}
+async function fetchSharedHtml(url){
+  let t = "";
+  const ep = CONFIG.EDIT_ENDPOINT;
+  if(ep){
+    const j = await tryFetchTxt(ep + (ep.includes("?") ? "&" : "?") + "action=scrape&url=" + encodeURIComponent(url), {}, 20000);
+    try{ const o = JSON.parse(j); if(o && o.ok && o.html && o.html.length > 200) return o.html; }catch{}
+  }
+  t = await tryFetchTxt("https://r.jina.ai/" + url, { headers: { "X-Return-Format": "html" } }, 20000);
+  if(t && t.length > 200) return t;
+  for(const mk of [
+    u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+    u => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+    u => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+  ]){
+    t = await tryFetchTxt(mk(url), {}, 9000);
+    if(t && t.length > 200 && t.includes("<")) return t;
+  }
+  return "";
+}
+function parseSharedPage(html, pageUrl){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  let base = pageUrl;
+  const bh = doc.querySelector("base[href]"); if(bh){ try{ base = new URL(bh.getAttribute("href"), pageUrl).href; }catch{} }
+  const abs = u => { u = (u||"").trim(); if(!u || u.startsWith("javascript:") || u.startsWith("data:") || u.startsWith("blob:")) return null; try{ return new URL(u, base).href; }catch{ return null; } };
+  const meta = k => doc.querySelector(`meta[property="${k}"],meta[name="${k}"]`)?.getAttribute("content") || "";
+  const bigSrcset = s => { if(!s) return null; const a = s.split(",").map(p => { const b = p.trim().split(/\s+/); const w = b.find(x => /^\d+w$/i.test(x)); return { url:b[0], s:w ? parseInt(w) : 0 }; }).filter(x => x.url).sort((x,y) => y.s - x.s); return a[0]?.url || null; };
+  const BAD = /\b(sprite|spacer|pixel|blank|1x1|transparent|placeholder|loader|loading|logo|icon|avatar|badge|emoji|favicon)\b/i;
+  const images = [], seenI = new Set();
+  const addImg = u => { const a = abs(u); if(a && !seenI.has(a)){ seenI.add(a); images.push(a); } };
+  addImg(meta("og:image")); addImg(meta("og:image:url")); addImg(meta("twitter:image"));
+  const lazy = ["data-src","data-lazy-src","data-original","data-lazy","data-hi-res","data-large","data-full"];
+  doc.querySelectorAll("img").forEach(im => {
+    if(images.length >= 60) return;
+    const w = parseInt(im.getAttribute("width")) || 0, h = parseInt(im.getAttribute("height")) || 0;
+    if((w && w < 100) || (h && h < 100)) return;
+    if(im.closest("header,nav,footer,aside")) return;
+    const u = [bigSrcset(im.getAttribute("srcset")), ...lazy.map(a => im.getAttribute(a)), im.getAttribute("src")].find(Boolean);
+    if(u && !BAD.test(u)) addImg(u);
+  });
+  doc.querySelectorAll("picture source").forEach(s => { if(images.length < 60){ const u = bigSrcset(s.getAttribute("srcset")); if(u && !BAD.test(u)) addImg(u); } });
+  const videos = [], seenV = new Set();
+  const addVid = u => { const a = abs(u); if(a && !seenV.has(a)){ seenV.add(a); videos.push(a); } };
+  addVid(meta("og:video")); addVid(meta("og:video:url")); addVid(meta("og:video:secure_url"));
+  doc.querySelectorAll("video").forEach(v => { addVid(v.getAttribute("src")); v.querySelectorAll("source").forEach(s => addVid(s.getAttribute("src"))); });
+  doc.querySelectorAll("a[href]").forEach(a => { const h = a.getAttribute("href"); if(/\.(mp4|webm|mov|mkv|m3u8)(\?|$)/i.test(h)) addVid(h); });
+  const EMB = /youtube\.com\/(embed|watch)|youtu\.be|player\.vimeo\.com|vimeo\.com\/\d+|tiktok\.com|dailymotion\.com\/(embed|video)|facebook\.com\/plugins\/video/i;
+  doc.querySelectorAll("iframe[src]").forEach(f => { const s = f.getAttribute("src"); if(EMB.test(s)) addVid(s); });
+  const texts = [], seenT = new Set();
+  doc.querySelectorAll("h1,h2,h3,p,li,figcaption,blockquote").forEach(el => {
+    if(texts.length >= 150 || el.closest("script,style,noscript,nav,footer,header,aside")) return;
+    let t = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if(t.length < 2 || !/[\p{L}\p{N}]/u.test(t)) return;
+    if(t.length > 500) t = t.slice(0, 500) + "…";
+    const k = t.toLowerCase(); if(seenT.has(k)) return; seenT.add(k); texts.push(t);
+  });
+  const title = (meta("og:title") || meta("twitter:title") || doc.title || "").replace(/\s+/g, " ").trim();
+  return { title, images: images.slice(0, 60), videos: videos.slice(0, 30), texts };
+}
+async function scanShared(link){
+  const $ = id => document.getElementById(id);
+  const data = { title:"", link:"", images:[], videos:[], texts:[] };
+  const uniq = a => [...new Set(a)];
+  const stillOpen = () => $("editOverlay").classList.contains("show");
+  const setTitle = t => { t = (t||"").trim(); const f = $("editTitle"); if(t && (!f.value.trim() || f.value.trim() === link)){ f.value = t; renderImageAltSearchLinks(t); } };
+  const push = () => {
+    if(!stillOpen()) return;
+    showPagePicker(data);
+    if(!$("editImage").value && data.images[0]) $("editImage").value = data.images[0];
+    if(!$("editVid").value && data.videos[0]) $("editVid").value = data.videos[0];
+    pp.img.querySelectorAll(".t").forEach(x => x.classList.toggle("sel", x.dataset.url === $("editImage").value));
+    pp.vid.querySelectorAll(".t").forEach(x => x.classList.toggle("sel", x.dataset.url === $("editVid").value));
+  };
+  const plat = detectOembedPlatform(link);
+  if(plat){
+    if(!$("editVid").value) $("editVid").value = link;
+    data.videos.push(link);
+    const id = ytId(link); if(id) data.images.push(`https://img.youtube.com/vi/${id}/hqdefault.jpg`);
+    const ep = oembedEndpoint(plat, link);
+    if(ep) fetch(ep).then(r => r.ok ? r.json() : null).then(j => {
+      if(!j) return; setTitle(j.title);
+      if(j.thumbnail_url && !data.images.includes(j.thumbnail_url)){ data.images.unshift(j.thumbnail_url); push(); }
+    }).catch(() => {});
+  }
+  push();
+  const html = await fetchSharedHtml(link);
+  if(html){
+    const d = parseSharedPage(html, link);
+    setTitle(d.title);
+    data.images = uniq([...data.images, ...d.images]).slice(0, 60);
+    data.videos = uniq([...data.videos, ...d.videos]).slice(0, 30);
+    data.texts = d.texts; push();
+  }
+  if(!html || (data.images.length < 2 && !data.texts.length)){
+    const md = await tryFetchTxt("https://r.jina.ai/" + link, {}, 20000);
+    if(md && md.length > 50){
+      setTitle((md.match(/^Title:\s*(.+)$/m) || [])[1]);
+      const body = md.split(/Markdown Content:/)[1] || md;
+      const imgs = [...body.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)/g)].map(m => m[1]);
+      const vids = body.match(/https?:\/\/[^\s)\]]+\.(?:mp4|webm|mov|m3u8)[^\s)\]]*/gi) || [];
+      data.images = uniq([...data.images, ...imgs]).slice(0, 60);
+      data.videos = uniq([...data.videos, ...vids]).slice(0, 30);
+      if(!data.texts.length) data.texts = uniq(body.split(/\n+/).map(l => l.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#*>`_]/g, "").replace(/\s+/g, " ").trim()).filter(l => l.length > 2 && /[\p{L}\p{N}]/u.test(l)).map(l => l.slice(0, 500))).slice(0, 150);
+      push();
+    }
+  }
+  if(!data.images.length && !data.videos.length){
+    try{
+      const m = (await (await fetch(`https://api.microlink.io/?url=${encodeURIComponent(link)}`)).json()).data;
+      if(m){ setTitle(m.title); if(m.image && m.image.url) data.images.push(m.image.url); if(m.video && m.video.url) data.videos.push(m.video.url); push(); }
+    }catch{}
+  }
 }
 
 // البيانات بتيجي من الـ bookmarklet بس من النافذة اللي فتحتنا (window.opener)
@@ -3627,6 +3886,16 @@ document.addEventListener("keydown", e=>{
     return;
   }
   if(typing || openModal || e.shiftKey) return;
+  if(e.code==="KeyJ" || e.code==="KeyK"){ e.preventDefault(); kbMove(e.code==="KeyJ"?1:-1); return; }
+  if(e.code==="KeyE" || e.code==="KeyO"){
+    const c=document.querySelector(".card.kb-sel");
+    if(c && c.__it){
+      e.preventDefault();
+      if(e.code==="KeyE") openEditModal(c.__it);
+      else if(c.__it.link) window.open(c.__it.link,"_blank","noopener");
+    }
+    return;
+  }
   const act = { Slash:"search", KeyN:"addCardBtn", KeyF:"filterBtn", KeyS:"statsBtn", KeyR:"reloadBtn" }[e.code];
   if(!act) return;
   e.preventDefault();
