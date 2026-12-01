@@ -1,7 +1,7 @@
 {
   "id": "zi-link-pwa",
-  "name": "Zi_LINK",
-  "short_name": "Zi_LINK",
+  "name": "Zi LINK",
+  "short_name": "Zi LINK",
   "description": "Gallery for your Google Sheet links, with add/edit and share-to-add.",
   "start_url": "./",
   "scope": "./",
