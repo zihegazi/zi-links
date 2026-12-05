@@ -1,3 +1,4 @@
+<!-- Created: 2026-12-05 11:17 (Suez Egypt) [ Zi HegaZi ] -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,8 @@
 <title>Zi_LINK</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
+<meta name="application-name" content="Zi Links">
+<meta name="apple-mobile-web-app-title" content="Zi Links">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -795,6 +798,24 @@ main {
   color: var(--accent);
 }
 
+
+/* ===== الإحصائيات على الموبايل: الصفوف والأعمدة متبدّلة (Rate أفقي × Type رأسي) ===== */
+.stats-table.stats-t thead th:not(.stats-row-label){
+  writing-mode:horizontal-tb; transform:none; text-align:center; padding:5px 6px;
+}
+.stats-table.stats-t td.stats-row-label,
+.stats-table.stats-t th.stats-row-label{
+  text-align:left; max-width:104px; overflow:hidden; text-overflow:ellipsis;
+}
+.stats-table.stats-t tr.stats-gap-row td{ border:none; background:transparent; padding:0; height:12px; }
+.stats-table.stats-t tr.stats-flag-row td.stats-row-label{ color:var(--c-tag); }
+@media (max-width:700px){
+  #statsOverlay .modal-box{ width:100%; max-width:100vw; }
+  .stats-table-wrap{ width:100%; }
+  .stats-table.stats-t{ font-size:11.5px; }
+  .stats-table.stats-t th, .stats-table.stats-t td{ padding:5px 6px; }
+}
+
 .clear-btn {
   background:transparent;
   border:1px solid #555;
@@ -1137,7 +1158,7 @@ img, video, iframe, canvas{ max-width:100%; }
 <button id="searchBtn" class="ibtn" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
 <button id="filterBtn" class="ibtn has-lbl" title="Filter &amp; sort" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span class="lbl">Filter</span></button>
 <button id="statsBtn" class="ibtn has-lbl" title="Stats" aria-label="Stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="lbl">Stats</span></button>
-<button id="installBtn" class="ibtn has-lbl" title="Install Zi_LINK on this device" aria-label="Install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl">Install</span></button>
+<button id="installBtn" class="ibtn has-lbl" title="Install Zi Links on this device" aria-label="Install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lbl">Install</span></button>
 <button id="resetAllBtn" class="ibtn" title="Clears the sort, filter, and search, and goes back to the default view" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
 <span id="count">0</span>
 </div>
@@ -3024,6 +3045,80 @@ function renderStatsTable(){
     return el;
   };
 
+  // ===== موبايل (بالطول): نبدّل الصفوف والأعمدة =====
+  const FLAGS = [
+    ["dead","Dead"],["deadvid","Dead Video"],["brokenimg","Broken Img"],
+    ["noimage","No Image"],["badurl","Weird Link"],["similar","Similar"],["duplicate","Duplicate"]
+  ];
+  if(mobileMQ.matches){
+    table.classList.add("stats-t");
+    const rateLabel = r => r===NO_RATE ? "---" : `★${r}`;
+
+    const thead = document.createElement("thead");
+    const hr = document.createElement("tr");
+    hr.appendChild(makeCell("th", "", { cls:"stats-row-label" }));
+    rateBuckets.forEach(r=>{
+      hr.appendChild(makeCell("th", rateLabel(r), { onClick: statsGo({ rate: r }) }));
+    });
+    hr.appendChild(makeCell("th", "Total", { cls:"stats-total-col", onClick: statsGo({}) }));
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    const colTotal = {}; rateBuckets.forEach(r=>{ colTotal[r] = rows[r].total; });
+    let grand = 0; rateBuckets.forEach(r=>{ grand += rows[r].total; });
+
+    // صف لكل Type
+    typeCols.forEach(t=>{
+      const tr = document.createElement("tr");
+      tr.appendChild(makeCell("td", typeLabel(t), { cls:"stats-row-label", onClick: statsGo({ type: t }) }));
+      let sum = 0;
+      rateBuckets.forEach(r=>{
+        const v = rows[r].types[t] || 0; sum += v;
+        tr.appendChild(makeCell("td", v, { zero: v===0, onClick: statsGo({ rate: r, type: t }) }));
+      });
+      tr.appendChild(makeCell("td", sum, { cls:"stats-total-col", onClick: statsGo({ type: t }) }));
+      tbody.appendChild(tr);
+    });
+
+    // صف Total
+    const tt = document.createElement("tr");
+    tt.className = "stats-total-row";
+    tt.appendChild(makeCell("td", "Total", { cls:"stats-row-label", onClick: statsGo({}) }));
+    rateBuckets.forEach(r=>{
+      tt.appendChild(makeCell("td", colTotal[r], { onClick: statsGo({ rate: r }) }));
+    });
+    tt.appendChild(makeCell("td", grand, { cls:"stats-total-col", onClick: statsGo({}) }));
+    tbody.appendChild(tt);
+
+    // فاصل
+    const gap = document.createElement("tr");
+    gap.className = "stats-gap-row";
+    const gc = document.createElement("td");
+    gc.colSpan = rateBuckets.length + 2;
+    gap.appendChild(gc);
+    tbody.appendChild(gap);
+
+    // صف لكل علامة (Dead / Similar / ...)
+    FLAGS.forEach(([key,label])=>{
+      const tr = document.createElement("tr");
+      tr.className = "stats-flag-row";
+      tr.appendChild(makeCell("td", label, { cls:"stats-row-label", onClick: statsGo({ flag: key }) }));
+      let sum = 0;
+      rateBuckets.forEach(r=>{
+        const v = rows[r][key] || 0; sum += v;
+        tr.appendChild(makeCell("td", v, { zero: v===0, onClick: statsGo({ rate: r, flag: key }) }));
+      });
+      tr.appendChild(makeCell("td", sum, { cls:"stats-total-col", zero: sum===0, onClick: statsGo({ flag: key }) }));
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    statsRefreshSel();
+    return;
+  }
+  table.classList.remove("stats-t");
+
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
   headRow.appendChild(makeCell("th", "", { cls:"stats-row-label" }));
@@ -3115,6 +3210,10 @@ function renderStatsTable(){
   table.appendChild(tbody);
   statsRefreshSel();
 }
+
+mobileMQ.addEventListener("change", ()=>{
+  if(document.getElementById("statsOverlay").classList.contains("show")) renderStatsTable();
+});
 
 document.getElementById("statsMultiChk").addEventListener("change", ()=>{
   statsSel.clear();

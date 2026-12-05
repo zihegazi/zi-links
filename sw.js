@@ -1,6 +1,7 @@
+// Created: 2026-12-05 11:17 (Suez Egypt) [ Zi HegaZi ]
 
 // Zi_LINK service worker — bump VERSION whenever you change index.html so phones pick up the update.
-const VERSION = "zi-link-v26.12.3";
+const VERSION = "zi-link-v26.12.5";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const CDN_OK = ["https://cdnjs.cloudflare.com/"];
 
